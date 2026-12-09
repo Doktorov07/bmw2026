@@ -4,10 +4,14 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var session = require('express-session');
+var MongoStore = require('connect-mongo').MongoStore;
 var crypto = require('node:crypto');
 
 var mongoose = require('mongoose');
-mongoose.connect('mongodb://127.0.0.1:27017/bmw2026');
+var mongoUrl = 'mongodb://127.0.0.1:27017/bmw2026';
+mongoose.connect(mongoUrl).catch(function(error) {
+  console.error('Ошибка подключения к MongoDB:', error.message);
+});
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -32,6 +36,7 @@ if (!sessionSecret && app.get('env') === 'production') {
 }
 app.use(session({
   secret: sessionSecret || crypto.randomBytes(32).toString('hex'),
+  store: MongoStore.create({ mongoUrl: mongoUrl, collectionName: 'sessions' }),
   resave: false,
   saveUninitialized: false,
   cookie: { maxAge: 60 * 1000, httpOnly: true, sameSite: 'lax' }
