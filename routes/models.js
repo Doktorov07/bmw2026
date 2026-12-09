@@ -1,23 +1,24 @@
 var express = require('express');
-var router = express.Router();
+var createError = require('http-errors');
 var Model = require('../models/model').Model;
+var router = express.Router();
 
-/* GET models listing. */
-router.get('/', function(req, res, next) {
-  res.send('Новый маршрутизатор, для маршрутов, начинающихся с models');
+router.get('/', function(req, res) {
+  res.redirect('/');
 });
 
-/* Страница модели */
-router.get("/:nick", async function(req, res, next) {
-  var models = await Model.find({nick: req.params.nick});
-  console.log(models);
-  if (!models.length) return next(new Error("Нет такой модели BMW"));
-  var model = models[0];
-  res.render('bmw', {
-    title: model.title,
-    picture: model.avatar,
-    desc: model.desc
-  });
+router.get('/:nick', async function(req, res, next) {
+  try {
+    var model = await Model.findOne({ nick: req.params.nick }).lean();
+    if (!model) return next(createError(404, 'Модель BMW не найдена'));
+    res.render('bmw', {
+      title: model.title,
+      picture: model.avatar,
+      desc: model.desc
+    });
+  } catch (error) {
+    next(error);
+  }
 });
 
 module.exports = router;
