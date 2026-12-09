@@ -3,6 +3,8 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var session = require('express-session');
+var crypto = require('node:crypto');
 
 var mongoose = require('mongoose');
 mongoose.connect('mongodb://127.0.0.1:27017/bmw2026');
@@ -24,6 +26,16 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+var sessionSecret = process.env.SESSION_SECRET;
+if (!sessionSecret && app.get('env') === 'production') {
+  throw new Error('Задайте SESSION_SECRET перед запуском в production');
+}
+app.use(session({
+  secret: sessionSecret || crypto.randomBytes(32).toString('hex'),
+  resave: false,
+  saveUninitialized: false,
+  cookie: { maxAge: 60 * 1000, httpOnly: true, sameSite: 'lax' }
+}));
 
 app.get('/f90', function(req, res) { res.redirect('/models/f90'); });
 app.get('/f10', function(req, res) { res.redirect('/models/f10'); });
