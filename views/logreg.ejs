@@ -1,0 +1,16 @@
+<% layout('./layout/page.ejs') %>
+<main class="container py-4">
+  <h1><%= title %></h1>
+  <p>Если имя свободно, будет создана учётная запись BMW.</p>
+  <form>
+    <div class="mb-3">
+      <label for="username" class="form-label">Имя пользователя</label>
+      <input id="username" class="form-control" type="text" autocomplete="username" required maxlength="64">
+    </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Пароль</label>
+      <input id="password" class="form-control" type="password" required maxlength="128">
+    </div>
+    <button class="btn btn-primary" type="submit">Войти или зарегистрироваться</button>
+  </form>
+</main>
