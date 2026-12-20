@@ -1,5 +1,6 @@
 var express = require('express');
 var router = express.Router();
+var User = require('../models/user').User;
 var countView = require('../middlewares/countView');
 
 router.get('/', function(req, res) {
@@ -12,14 +13,41 @@ router.get('/logreg', function(req, res) {
   res.render('logreg', { title: 'Регистрация и вход' });
 });
 
-router.post('/logreg', function(req, res) {
+router.post('/logreg', async function(req, res, next) {
   var username = typeof req.body.username === 'string' ? req.body.username.trim() : '';
   var password = req.body.password;
   if (!username || username.length > 64 || typeof password !== 'string' ||
       !password || password.length > 128) {
     return res.status(400).send('Введите имя пользователя и пароль.');
   }
-  res.redirect('/');
+  try {
+    await User.init();
+    var user = await User.findOne({ username: username }).select('+hashedPassword +salt');
+    if (!user) {
+      try {
+        user = await User.create({ username: username, password: password });
+      } catch (error) {
+        if (error.code !== 11000) throw error;
+        user = await User.findOne({ username: username }).select('+hashedPassword +salt');
+      }
+    }
+    if (!user || !(await user.checkPassword(password))) {
+      return res.status(401).send('Неверное имя пользователя или пароль.');
+    }
+
+    var counter = req.session.counter;
+    req.session.regenerate(function(error) {
+      if (error) return next(error);
+      req.session.user_id = user.id;
+      req.session.counter = counter;
+      req.session.save(function(error) {
+        if (error) return next(error);
+        res.redirect('/');
+      });
+    });
+  } catch (error) {
+    next(error);
+  }
 });
 
 module.exports = router;
