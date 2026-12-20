@@ -10,7 +10,7 @@ router.get('/', function(req, res) {
 });
 
 router.get('/logreg', function(req, res) {
-  res.render('logreg', { title: 'Регистрация и вход' });
+  res.render('logreg', { title: 'Регистрация и вход', message: '', username: '' });
 });
 
 router.post('/logreg', async function(req, res, next) {
@@ -18,7 +18,11 @@ router.post('/logreg', async function(req, res, next) {
   var password = req.body.password;
   if (!username || username.length > 64 || typeof password !== 'string' ||
       !password || password.length > 128) {
-    return res.status(400).send('Введите имя пользователя и пароль.');
+    return res.status(400).render('logreg', {
+      title: 'Регистрация и вход',
+      message: 'Введите имя пользователя и пароль допустимой длины.',
+      username: username.slice(0, 64)
+    });
   }
   try {
     await User.init();
@@ -32,7 +36,11 @@ router.post('/logreg', async function(req, res, next) {
       }
     }
     if (!user || !(await user.checkPassword(password))) {
-      return res.status(401).send('Неверное имя пользователя или пароль.');
+      return res.status(401).render('logreg', {
+        title: 'Регистрация и вход',
+        message: 'Неверное имя пользователя или пароль.',
+        username: username
+      });
     }
 
     var counter = req.session.counter;
