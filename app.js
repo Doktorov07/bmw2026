@@ -49,6 +49,7 @@ app.locals.nav = [];
 var createMenu = require('./middlewares/createMenu');
 app.get(['/', '/logreg'], createMenu);
 app.use('/models', createMenu);
+app.use(require('./middlewares/createUser'));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/models', modelsRouter);
