@@ -11,6 +11,12 @@
     <% } %>
   </header>
 
+  <div class="bmw-drive" aria-hidden="true">
+    <div class="bmw-drive-car">
+      <span class="bmw-drive-wheels"></span>
+    </div>
+  </div>
+
   <% if (user && nav.length) { %>
     <ul class="bmw-showcase" aria-label="Модели BMW">
       <% nav.forEach(function(model) { %>
