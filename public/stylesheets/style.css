@@ -121,9 +121,9 @@ body {
 }
 
 .bmw-drive {
-  --car-width: 116px;
+  --car-width: clamp(136px, 30vw, 260px);
   position: relative;
-  height: 57px;
+  height: clamp(66px, 12vw, 112px);
   margin: 20px 0 24px;
   overflow: hidden;
   border-bottom: 2px solid #474e58;
@@ -132,46 +132,10 @@ body {
 .bmw-drive-car {
   position: absolute;
   left: calc(100% - var(--car-width));
-  bottom: 8px;
+  bottom: -3px;
   width: var(--car-width);
-  height: 19px;
-  border-radius: 11px 22px 6px 6px;
-  background: linear-gradient(90deg, #f27880 0 6%, transparent 6% 91%, #e0efff 91%) top 4px left / 100% 3px no-repeat,
-              linear-gradient(#73a3df, #36649e 72%, #253c58 72%);
+  height: auto;
   animation: bmw-drive-across 4s ease-in-out both;
-}
-
-.bmw-drive-car::before {
-  content: "";
-  position: absolute;
-  bottom: 15px;
-  left: 18px;
-  width: 72px;
-  height: 18px;
-  background: linear-gradient(100deg, #567eac 9%, #263746 10% 47%, #6f98c1 48% 52%, #263746 53% 89%, #567eac 90%);
-  border-radius: 23px 34px 0 0;
-  border-top: 3px solid #73a3df;
-}
-
-.bmw-drive-wheels::before,
-.bmw-drive-wheels::after {
-  content: "";
-  position: absolute;
-  bottom: -7px;
-  width: 21px;
-  height: 21px;
-  border-radius: 50%;
-  border: 4px solid #131518;
-  background: conic-gradient(#bac6d1, #455566, #bac6d1, #455566, #bac6d1);
-  animation: bmw-wheel-spin 4s ease-in-out both;
-}
-
-.bmw-drive-wheels::before {
-  left: 14px;
-}
-
-.bmw-drive-wheels::after {
-  right: 14px;
 }
 
 @keyframes bmw-drive-across {
@@ -179,14 +143,8 @@ body {
   to { left: calc(100% - var(--car-width)); }
 }
 
-@keyframes bmw-wheel-spin {
-  to { transform: rotate(4turn); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .bmw-drive-car,
-  .bmw-drive-wheels::before,
-  .bmw-drive-wheels::after {
+  .bmw-drive-car {
     animation: none;
   }
 }
