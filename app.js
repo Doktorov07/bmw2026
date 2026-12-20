@@ -46,6 +46,7 @@ app.get('/f90', function(req, res) { res.redirect('/models/f90'); });
 app.get('/f10', function(req, res) { res.redirect('/models/f10'); });
 app.get('/f13', function(req, res) { res.redirect('/models/f13'); });
 app.locals.nav = [];
+app.locals.user = null;
 var createMenu = require('./middlewares/createMenu');
 app.get('/', createMenu);
 app.all('/logreg', createMenu);
