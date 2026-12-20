@@ -1,6 +1,9 @@
-
 <% layout('./layout/page.ejs') %>
 
-<h1><%= title %></h1>
-<img class="bmw-model-photo" src="<%= picture %>" alt="BMW <%= title %>">
-<h4>Несколько слов о данной модели: <%= desc %></h4>
+<article class="bmw-model-card">
+  <img class="bmw-model-photo" src="<%= picture %>" alt="BMW <%= title %>">
+  <div class="bmw-model-details">
+    <h1>BMW <%= title %></h1>
+    <p><%= desc %></p>
+  </div>
+</article>

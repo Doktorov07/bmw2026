@@ -14,5 +14,32 @@ a {
   object-fit: contain;
   background-color: #f4f5f6;
   border-radius: 12px;
-  margin: 0 0 16px;
+}
+
+.bmw-model-card {
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  max-width: 1080px;
+  margin: 32px auto;
+}
+
+.bmw-model-details h1 {
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.bmw-model-details p {
+  margin: 0;
+  color: #343a40;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .bmw-model-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
