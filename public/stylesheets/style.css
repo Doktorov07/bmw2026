@@ -6,3 +6,13 @@ body {
 a {
   color: #00B7FF;
 }
+
+.bmw-model-photo {
+  display: block;
+  width: min(100%, 480px);
+  aspect-ratio: 6 / 7;
+  object-fit: contain;
+  background-color: #f4f5f6;
+  border-radius: 12px;
+  margin: 0 0 16px;
+}
