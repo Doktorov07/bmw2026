@@ -1,11 +1,28 @@
 <% layout('./layout/page.ejs') %>
-<h1><%= title %></h1>
-<% if (user) { %>
-  <p>Здравствуйте, <%= user.username %>!</p>
-<% } %>
-<% if (user) { %>
-  <p>Выберите модель BMW в меню, чтобы посмотреть её фотографию и описание.</p>
-<% } else { %>
-  <p>Войдите, чтобы посмотреть фотографии и описания моделей BMW.</p>
-<% } %>
-<p>Просмотров за сеанс: <%= counter %></p>
+
+<main class="bmw-home">
+  <header class="bmw-home-header">
+    <h1>Каталог BMW M</h1>
+    <% if (user) { %>
+      <p>Здравствуйте, <%= user.username %>!</p>
+    <% } else { %>
+      <p>Войдите, чтобы открыть фотографии и описания моделей.</p>
+      <a class="btn btn-primary" href="/logreg">Войти в каталог</a>
+    <% } %>
+  </header>
+
+  <% if (user && nav.length) { %>
+    <ul class="bmw-showcase" aria-label="Модели BMW">
+      <% nav.forEach(function(model) { %>
+        <li>
+          <a class="bmw-showcase-card" href="/models/<%= encodeURIComponent(model.nick) %>">
+            <img src="<%= model.avatar %>" alt="">
+            <span>BMW <%= model.title %></span>
+          </a>
+        </li>
+      <% }); %>
+    </ul>
+  <% } %>
+
+  <p class="bmw-home-counter">Просмотров за сеанс: <%= counter %></p>
+</main>

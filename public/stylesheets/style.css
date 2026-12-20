@@ -60,3 +60,62 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.bmw-home {
+  max-width: 1080px;
+  margin: clamp(24px, 5vw, 56px) auto;
+}
+
+.bmw-home-header h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+}
+
+.bmw-home-header p,
+.bmw-home-counter {
+  color: #cfd5dc;
+}
+
+.bmw-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 20px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bmw-showcase-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #474e58;
+  border-radius: 14px;
+  background: #22252a;
+  color: #edf0f3;
+  text-decoration: none;
+}
+
+.bmw-showcase-card:hover,
+.bmw-showcase-card:focus-visible {
+  border-color: #96c3ff;
+  color: #c3ddff;
+}
+
+.bmw-showcase-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #1c1e22;
+}
+
+.bmw-showcase-card span {
+  display: block;
+  padding: 14px 18px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.bmw-home-counter {
+  margin-top: 24px;
+}
