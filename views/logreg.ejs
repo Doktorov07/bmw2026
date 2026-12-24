@@ -2,8 +2,8 @@
 <main class="container py-4">
   <h1><%= title %></h1>
   <p>Если имя свободно, будет создана учётная запись BMW.</p>
-  <% if (message) { %>
-    <p class="alert alert-danger" role="alert"><%= message %></p>
+  <% if (error) { %>
+    <p class="alert alert-danger" role="alert"><%= error %></p>
   <% } %>
   <form action="/logreg" method="post">
     <div class="mb-3">

@@ -8,7 +8,7 @@ var MongoStore = require('connect-mongo').MongoStore;
 var crypto = require('node:crypto');
 
 var mongoose = require('mongoose');
-var mongoUrl = 'mongodb://127.0.0.1:27017/bmw2026';
+var mongoUrl = process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/bmw2026';
 mongoose.connect(mongoUrl).catch(function(error) {
   console.error('Ошибка подключения к MongoDB:', error.message);
 });
@@ -42,16 +42,11 @@ app.use(session({
   cookie: { maxAge: 60 * 1000, httpOnly: true, sameSite: 'lax' }
 }));
 
-app.get('/f90', function(req, res) { res.redirect('/models/f90'); });
-app.get('/f10', function(req, res) { res.redirect('/models/f10'); });
-app.get('/f13', function(req, res) { res.redirect('/models/f13'); });
 app.locals.nav = [];
 app.locals.user = null;
-var createMenu = require('./middlewares/createMenu');
-app.get('/', createMenu);
-app.all('/logreg', createMenu);
-app.use('/models', createMenu);
-app.use(require('./middlewares/createUser'));
+app.use(require('./middlewares/countView.js'));
+app.use(require('./middlewares/createMenu.js'));
+app.use(require('./middlewares/createUser.js'));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/models', modelsRouter);
